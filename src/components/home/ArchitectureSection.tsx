@@ -35,7 +35,7 @@ export function ArchitectureSection() {
           tone="crimson"
           eyebrow="SYSTEM ARCHITECTURE"
           title="From Network Signals to Intelligent Defense."
-          description="Follow how telemetry moves from the network environment through sensor validation, analysis, watchdog monitoring, and ARC staged containment—protected by a hardened control plane."
+          description="Select any module in the pipeline to inspect its description, responsibilities, inputs, processing, outputs, and related platform components."
         />
 
         <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-start">
@@ -114,7 +114,6 @@ export function ArchitectureSection() {
               compact
             />
 
-            {/* ADVERSARIAL TESTING cross-platform validation */}
             <button
               type="button"
               onClick={() => setSelection({ type: "adversarial" })}
@@ -143,7 +142,7 @@ export function ArchitectureSection() {
             </button>
           </div>
 
-          {/* Right Cream Inspector Card */}
+          {/* Right Cream Inspector Card with Responsibilities, Inputs, Processing, Outputs, Related Components */}
           <div className="lg:col-span-5 lg:sticky lg:top-28">
             <div className="border border-[#000000]/25 bg-[#fff5e1]">
               <div className="h-[3px] w-full bg-[#000000]" />
@@ -156,35 +155,36 @@ export function ArchitectureSection() {
                 </span>
               </div>
 
-              <div className="p-6 sm:p-8">
+              <div className="p-6">
                 {activeStage ? (
                   <div>
                     <div className="font-mono text-xs font-semibold text-[#8b0d1a]">
                       {`STAGE ${activeStage.step} // ${activeStage.shortLabel}`}
                     </div>
-                    <h3 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-normal text-[#000000]">
+                    <h3 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-normal text-[#000000]">
                       {activeStage.title}
                     </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-[#4a1b20]">
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#4a1b20]">
                       {activeStage.description}
                     </p>
 
-                    <div className="mt-7 space-y-3">
-                      <div className="border border-[#8b0d1a]/20 bg-[#f6e8ce] p-4">
-                        <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#5c2a30]">
-                          Incoming Signals
-                        </div>
-                        <p className="mt-1.5 text-sm text-[#000000]">
-                          {activeStage.inputs}
-                        </p>
+                    <div className="mt-5 space-y-2.5">
+                      <InspectorBlock label="Responsibilities" value={activeStage.responsibilities} />
+                      <div className="grid gap-2.5 sm:grid-cols-2">
+                        <InspectorBlock label="Inputs" value={activeStage.inputs} />
+                        <InspectorBlock label="Processing" value={activeStage.processing} />
                       </div>
-                      <div className="border border-[#8b0d1a] bg-[#8b0d1a] p-4">
-                        <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#f2dfc4]">
-                          Stage Output
+                      <div className="border border-[#8b0d1a] bg-[#8b0d1a] p-3.5">
+                        <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#f2dfc4]">
+                          Outputs
                         </div>
-                        <p className="mt-1.5 text-sm text-[#fff5e1]">
+                        <p className="mt-1 text-xs leading-relaxed text-[#fff5e1]">
                           {activeStage.outputs}
                         </p>
+                      </div>
+                      <div className="border-t border-[#8b0d1a]/15 pt-3 font-mono text-[11px] text-[#5c2a30]">
+                        <span className="font-semibold text-[#000000]">RELATED: </span>
+                        {activeStage.relatedComponents}
                       </div>
                     </div>
                   </div>
@@ -193,23 +193,24 @@ export function ArchitectureSection() {
                     <div className="font-mono text-xs font-semibold text-[#8b0d1a]">
                       {"PROTECTIVE LAYER // CONTROL PLANE"}
                     </div>
-                    <h3 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-normal text-[#000000]">
+                    <h3 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-normal text-[#000000]">
                       Self-Defense Architecture
                     </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-[#4a1b20]">
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#4a1b20]">
                       Surrounds NetrIQ&apos;s ingestion, trust, analysis,
                       watchdog, and response subsystems as a protective layer—helping
                       safeguard the security control plane itself from tampering
                       or interference.
                     </p>
-                    <div className="mt-7 border border-[#8b0d1a] bg-[#8b0d1a] p-4">
-                      <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#f2dfc4]">
-                        Control-Plane Integrity
-                      </div>
-                      <p className="mt-1.5 text-sm text-[#fff5e1]">
-                        Ensures autonomous containment directives originate from
-                        a verified, protected platform state.
-                      </p>
+                    <div className="mt-5 space-y-2.5">
+                      <InspectorBlock
+                        label="Responsibilities"
+                        value="Protect core policy evaluation, trust scoring, and ARC components from unauthorized alteration."
+                      />
+                      <InspectorBlock
+                        label="Related Components"
+                        value="Sensor Ingestion (02), Sensor Trust (03), Threat Analysis (04), Watchdog (05), Response (06), ARC (07)"
+                      />
                     </div>
                   </div>
                 ) : (
@@ -217,22 +218,23 @@ export function ArchitectureSection() {
                     <div className="font-mono text-xs font-semibold text-[#8b0d1a]">
                       {"VALIDATION CAPABILITY // PLATFORM-WIDE"}
                     </div>
-                    <h3 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-normal text-[#000000]">
+                    <h3 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-normal text-[#000000]">
                       Adversarial Testing
                     </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-[#4a1b20]">
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#4a1b20]">
                       Spans across the NetrIQ platform to test detection logic,
                       sensor trust thresholds, watchdog alerting, and ARC staged
                       containment under adversarial scenarios.
                     </p>
-                    <div className="mt-7 border border-[#000000] bg-[#000000] p-4">
-                      <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#f2dfc4]">
-                        Resilience Verification
-                      </div>
-                      <p className="mt-1.5 text-sm text-[#fff5e1]">
-                        Validates policy behavior and defensive readiness before
-                        live incidents occur.
-                      </p>
+                    <div className="mt-5 space-y-2.5">
+                      <InspectorBlock
+                        label="Responsibilities"
+                        value="Inject structured test scenarios to confirm trust boundaries and safety gates respond predictably."
+                      />
+                      <InspectorBlock
+                        label="Related Components"
+                        value="All Pipeline Stages (01–08) & Self-Defense Architecture"
+                      />
                     </div>
                   </div>
                 )}
@@ -242,6 +244,17 @@ export function ArchitectureSection() {
         </div>
       </div>
     </section>
+  );
+}
+
+function InspectorBlock({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="border border-[#8b0d1a]/20 bg-[#f6e8ce] p-3.5">
+      <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8b0d1a]">
+        {label}
+      </div>
+      <p className="mt-1 text-xs leading-relaxed text-[#000000]">{value}</p>
+    </div>
   );
 }
 

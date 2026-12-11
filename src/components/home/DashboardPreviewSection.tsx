@@ -21,19 +21,19 @@ export function DashboardPreviewSection() {
   return (
     <section
       id="dashboard"
-      className="relative border-t border-[#000000]/20 bg-[#8b0d1a] py-16 lg:py-20"
+      className="relative border-t border-[#8b0d1a]/25 bg-[#fff5e1] py-16 lg:py-20"
     >
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeading
-            tone="crimson"
-            eyebrow="INTERFACE CONCEPT"
+            tone="cream"
+            eyebrow="NETRIQ DASHBOARD CONCEPT"
             title="Unified Visibility Across Telemetry, Trust, and Containment."
-            description="An illustrative NetrIQ console concept bringing network overview, sensor trust validation, threat intelligence, ARC response activity, and system health into one operational workspace."
+            description="An illustrative product interface concept bringing network overview, security events, sensor trust, threat intelligence, Watchdog status, ARC activity, containment history, and system health into one operational workspace."
           />
 
-          <div className="self-start border border-[#fff5e1]/40 bg-[#660812] px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#fff5e1] lg:self-end">
-            CONCEPT PREVIEW // ILLUSTRATIVE INTERFACE ONLY
+          <div className="self-start border border-[#8b0d1a] bg-[#8b0d1a] px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#fff5e1] lg:self-end">
+            CONCEPT PREVIEW // DEMONSTRATION DATA ONLY
           </div>
         </div>
 
@@ -70,6 +70,7 @@ export function DashboardPreviewSection() {
             </div>
           </div>
 
+          {/* 4 Top Status Panels */}
           <div className="grid divide-y divide-[#8b0d1a]/15 border-b border-[#8b0d1a]/20 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
             <ConsoleMetric
               icon={<Radio className="h-4 w-4 text-[#8b0d1a]" />}
@@ -79,46 +80,47 @@ export function DashboardPreviewSection() {
             />
             <ConsoleMetric
               icon={<ShieldCheck className="h-4 w-4 text-[#000000]" />}
-              label="Sensor Trust Status"
+              label="Sensor Trust"
               value="Validated"
               subtext="Suricata & Zeek feeds integrity-checked"
             />
             <ConsoleMetric
               icon={<Lock className="h-4 w-4 text-[#8b0d1a]" />}
-              label="Containment Status"
-              value="ARC Guarded"
-              subtext="Policy gates & staged rules armed"
+              label="ARC & Watchdog Status"
+              value="Guarded // Nominal"
+              subtext="Safety gates armed & sweeps active"
             />
             <ConsoleMetric
               icon={<HeartPulse className="h-4 w-4 text-[#000000]" />}
               label="System Health"
-              value="Watchdog Nominal"
-              subtext="Control-plane self-defense active"
+              value="Control Plane OK"
+              subtext="Self-Defense perimeter operational"
             />
           </div>
 
           <div className="grid lg:grid-cols-12">
+            {/* Left: Security Analytics + Event Timelines */}
             <div className="border-b border-[#8b0d1a]/20 p-6 lg:col-span-7 lg:border-b-0 lg:border-r">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
                   <BarChart3 className="h-4 w-4 text-[#8b0d1a]" />
                   <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#000000]">
                     {view === "trust"
-                      ? "Sensor Trust Telemetry Profile"
+                      ? "Sensor Trust Telemetry Profile (Sample)"
                       : view === "containment"
-                        ? "ARC Staged Containment Activity"
-                        : "Security Analytics & Event Timeline"}
+                        ? "ARC & Containment History (Sample)"
+                        : "Security Events & Event Timeline (Sample)"}
                   </h3>
                 </div>
                 <span className="font-mono text-[10px] text-[#5c2a30]">
-                  SAMPLE VIEW
+                  ILLUSTRATIVE CONCEPT
                 </span>
               </div>
 
               <div className="mt-5 border border-[#8b0d1a]/20 bg-[#f6e8ce] p-4">
                 <svg
                   viewBox="0 0 540 150"
-                  className="h-40 w-full"
+                  className="h-36 w-full"
                   aria-label="Illustrative security analytics visualization"
                 >
                   <defs>
@@ -162,17 +164,17 @@ export function DashboardPreviewSection() {
                 {[
                   {
                     tag: "INGEST",
-                    msg: "Zeek & Suricata telemetry synchronized across edge collectors",
+                    msg: "Zeek & Suricata telemetry synchronized across sample collectors",
                     status: "VERIFIED",
                   },
                   {
-                    tag: "TRUST",
-                    msg: "Sensor Trust Engine confirmed collector continuity",
+                    tag: "WATCHDOG",
+                    msg: "Watchdog sweep confirmed ingestion & trust pipeline readiness",
                     status: "NOMINAL",
                   },
                   {
                     tag: "ARC",
-                    msg: "Policy boundary evaluated on lateral anomaly pattern",
+                    msg: "Safety gate evaluated on sample lateral anomaly pattern",
                     status: "STAGED",
                   },
                 ].map((row) => (
@@ -194,13 +196,14 @@ export function DashboardPreviewSection() {
               </div>
             </div>
 
+            {/* Right: Threat Intelligence, Security Events, ARC Activity & Containment History */}
             <div className="divide-y divide-[#8b0d1a]/15 lg:col-span-5">
               <div className="p-6">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Activity className="h-4 w-4 text-[#8b0d1a]" />
                     <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#000000]">
-                      Threat Intelligence Panel
+                      Threat Intelligence
                     </h3>
                   </div>
                   <span className="font-mono text-[10px] font-semibold text-[#8b0d1a]">
@@ -210,7 +213,7 @@ export function DashboardPreviewSection() {
                 <p className="mt-3 text-xs leading-relaxed text-[#4a1b20]">
                   Correlates multi-protocol network observations with sensor
                   trust metadata so analysts inspect verified context rather
-                  than isolated noise.
+                  than isolated alerts.
                 </p>
               </div>
 
@@ -218,13 +221,13 @@ export function DashboardPreviewSection() {
                 <div className="flex items-center gap-2">
                   <AlertCircle className="h-4 w-4 text-[#8b0d1a]" />
                   <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#000000]">
-                    Active Alerts (Sample)
+                    Security Events (Sample)
                   </h3>
                 </div>
                 <div className="mt-3.5 space-y-2.5">
                   <div className="flex items-center justify-between border border-[#8b0d1a] bg-[#8b0d1a] px-3.5 py-2.5 text-xs">
                     <span className="text-[#fff5e1]">
-                      Anomalous east-west SMB probe pattern
+                      Simulated east-west SMB probe pattern
                     </span>
                     <span className="font-mono text-[10px] text-[#fff5e1]">
                       STAGE 2
@@ -246,20 +249,20 @@ export function DashboardPreviewSection() {
                   <div className="flex items-center gap-2">
                     <Cpu className="h-4 w-4 text-[#000000]" />
                     <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#000000]">
-                      Response Activity
+                      ARC Activity &amp; Containment History
                     </h3>
                   </div>
                   <span className="font-mono text-[10px] text-[#5c2a30]">
-                    ARC LOG
+                    AUDIT LOG
                   </span>
                 </div>
                 <div className="mt-4 space-y-2.5 text-xs text-[#2d090d]">
                   <div className="flex items-center justify-between border-b border-[#8b0d1a]/15 pb-2">
-                    <span>Safety conditions verified</span>
+                    <span>Policy safety conditions verified</span>
                     <span className="font-mono font-semibold text-[#8b0d1a]">PASS</span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span>Graduated containment scope</span>
+                    <span>Last staged containment scope (demo)</span>
                     <span className="font-mono font-semibold text-[#000000]">TARGETED</span>
                   </div>
                 </div>

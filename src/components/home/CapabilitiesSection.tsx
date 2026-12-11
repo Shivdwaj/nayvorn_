@@ -27,8 +27,8 @@ export function CapabilitiesSection({
           <SectionHeading
             tone="cream"
             eyebrow="THE NETRIQ PLATFORM"
-            title="Introducing NetrIQ. Intelligence Behind Every Defense."
-            description="Nine integrated architectural capabilities unifying raw network visibility, sensor trust verification, continuous environment sweeps, and safety-gated autonomous containment."
+            title="Intelligence Behind Every Defense."
+            description="Nine integrated architectural modules unifying raw network visibility, sensor trust verification, continuous environment sweeps, and safety-gated autonomous containment."
           />
           <div className="mt-14 border-t border-[#8b0d1a]/25">
             {NETRIQ_CAPABILITIES.map((cap, idx) => (
@@ -49,9 +49,9 @@ export function CapabilitiesSection({
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeading
             tone="cream"
-            eyebrow="THE NETRIQ PLATFORM"
-            title="Introducing NetrIQ. Intelligence Behind Every Defense."
-            description="Select any of the nine core modules to inspect how NetrIQ transforms network telemetry into trusted, controlled autonomous defense."
+            eyebrow="INTRODUCING NETRIQ"
+            title="Intelligence Behind Every Defense."
+            description="Inspect all nine core NetrIQ modules—including each module's inputs, processing responsibility, outputs, and architectural role."
           />
 
           <Link
@@ -64,7 +64,7 @@ export function CapabilitiesSection({
         </div>
 
         <div className="mt-10 grid border border-[#8b0d1a]/30 bg-[#f6e8ce] lg:grid-cols-12">
-          {/* Left Rail */}
+          {/* Left Rail: All 9 Modules */}
           <div className="divide-y divide-[#8b0d1a]/15 border-b border-[#8b0d1a]/25 lg:col-span-5 lg:border-b-0 lg:border-r">
             {NETRIQ_CAPABILITIES.map((cap, idx) => {
               const isSelected = idx === activeIndex;
@@ -109,7 +109,7 @@ export function CapabilitiesSection({
             })}
           </div>
 
-          {/* Right Stage */}
+          {/* Right Stage: Selected Module Input / Processing / Output / Graphic / Detail Link */}
           <div className="flex flex-col justify-between bg-[#fff5e1] p-6 sm:p-8 lg:col-span-7 lg:p-10">
             <AnimatePresence mode="wait">
               <motion.div
@@ -139,8 +139,9 @@ export function CapabilitiesSection({
                     {active.description}
                   </p>
 
-                  <div className="my-6 border border-[#8b0d1a]/25 bg-[#f6e8ce] p-4 sm:p-5">
-                    <div className="mb-3 flex items-center justify-between border-b border-[#8b0d1a]/15 pb-2.5 font-mono text-[10px] tracking-[0.16em] text-[#5c2a30]">
+                  {/* Animated Trace Schematic */}
+                  <div className="my-5 border border-[#8b0d1a]/25 bg-[#f6e8ce] p-4">
+                    <div className="mb-2.5 flex items-center justify-between border-b border-[#8b0d1a]/15 pb-2 font-mono text-[10px] tracking-[0.16em] text-[#5c2a30]">
                       <span>{`SCHEMATIC // ${active.number}`}</span>
                       <span className="inline-flex items-center gap-1.5 font-semibold text-[#8b0d1a]">
                         <span className="h-1.5 w-1.5 bg-[#000000]" />
@@ -150,21 +151,44 @@ export function CapabilitiesSection({
                     <CapabilityGraphic index={activeIndex} />
                   </div>
 
-                  <ul className="space-y-2.5">
-                    {active.highlights.map((point) => (
-                      <li
-                        key={point}
-                        className="flex items-start gap-3 text-sm text-[#3d1519]"
-                      >
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#8b0d1a]" />
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  {/* Input -> Processing -> Output Spec */}
+                  <div className="grid gap-3 sm:grid-cols-3">
+                    <div className="border border-[#8b0d1a]/20 bg-[#f6e8ce]/65 p-3.5">
+                      <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8b0d1a]">
+                        Input
+                      </div>
+                      <p className="mt-1.5 text-xs leading-relaxed text-[#2d090d]">
+                        {active.input}
+                      </p>
+                    </div>
+                    <div className="border border-[#8b0d1a]/20 bg-[#f6e8ce]/65 p-3.5">
+                      <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#000000]">
+                        Processing
+                      </div>
+                      <p className="mt-1.5 text-xs leading-relaxed text-[#2d090d]">
+                        {active.processing}
+                      </p>
+                    </div>
+                    <div className="border border-[#8b0d1a] bg-[#8b0d1a] p-3.5">
+                      <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#f2dfc4]">
+                        Output
+                      </div>
+                      <p className="mt-1.5 text-xs leading-relaxed text-[#fff5e1]">
+                        {active.output}
+                      </p>
+                    </div>
+                  </div>
                 </div>
 
-                <div className="mt-7 flex items-center justify-between border-t border-[#8b0d1a]/20 pt-4 font-mono text-[11px] text-[#5c2a30]">
-                  <span>{`${activeIndex + 1} OF ${NETRIQ_CAPABILITIES.length} CAPABILITIES`}</span>
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#8b0d1a]/20 pt-4">
+                  <Link
+                    href={active.detailHref}
+                    className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8b0d1a] hover:text-[#000000]"
+                  >
+                    <span>{`Inspect Module ${active.number} Architecture`}</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
@@ -174,7 +198,7 @@ export function CapabilitiesSection({
                             NETRIQ_CAPABILITIES.length
                         )
                       }
-                      className="border border-[#8b0d1a] bg-[#fff5e1] px-3 py-1 text-[10px] uppercase tracking-wider text-[#8b0d1a] hover:bg-[#8b0d1a] hover:text-[#fff5e1]"
+                      className="border border-[#8b0d1a] bg-[#fff5e1] px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-[#8b0d1a] hover:bg-[#8b0d1a] hover:text-[#fff5e1]"
                     >
                       PREV
                     </button>
@@ -185,7 +209,7 @@ export function CapabilitiesSection({
                           (activeIndex + 1) % NETRIQ_CAPABILITIES.length
                         )
                       }
-                      className="border border-[#8b0d1a] bg-[#8b0d1a] px-3 py-1 text-[10px] uppercase tracking-wider text-[#fff5e1] hover:bg-[#000000]"
+                      className="border border-[#8b0d1a] bg-[#8b0d1a] px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-[#fff5e1] hover:bg-[#000000]"
                     >
                       NEXT
                     </button>
@@ -241,22 +265,37 @@ function CapabilityBand({
               {capability.description}
             </p>
 
-            <ul className="mt-7 space-y-3 border-t border-[#8b0d1a]/15 pt-6">
-              {capability.highlights.map((point) => (
-                <li
-                  key={point}
-                  className="flex items-start gap-3 text-sm leading-relaxed text-[#3d1519]"
-                >
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#8b0d1a]" />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
+            <div className="mt-6 grid gap-3 sm:grid-cols-3">
+              <div className="border border-[#8b0d1a]/20 bg-[#f6e8ce]/65 p-3">
+                <div className="font-mono text-[10px] font-semibold uppercase text-[#8b0d1a]">
+                  Input
+                </div>
+                <p className="mt-1 text-xs text-[#2d090d]">{capability.input}</p>
+              </div>
+              <div className="border border-[#8b0d1a]/20 bg-[#f6e8ce]/65 p-3">
+                <div className="font-mono text-[10px] font-semibold uppercase text-[#000000]">
+                  Processing
+                </div>
+                <p className="mt-1 text-xs text-[#2d090d]">{capability.processing}</p>
+              </div>
+              <div className="border border-[#8b0d1a] bg-[#8b0d1a] p-3">
+                <div className="font-mono text-[10px] font-semibold uppercase text-[#f2dfc4]">
+                  Output
+                </div>
+                <p className="mt-1 text-xs text-[#fff5e1]">{capability.output}</p>
+              </div>
+            </div>
           </div>
 
-          <div className="mt-8 flex items-center justify-between border-t border-[#8b0d1a]/15 pt-4 font-mono text-[10px] uppercase tracking-[0.18em] text-[#5c2a30]">
-            <span>{capability.telemetryTag}</span>
-            <span className="font-semibold text-[#8b0d1a]">{`NETRIQ // ${capability.number}`}</span>
+          <div className="mt-8 flex items-center justify-between border-t border-[#8b0d1a]/15 pt-4">
+            <Link
+              href={capability.detailHref}
+              className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8b0d1a] hover:text-[#000000]"
+            >
+              <span>Deep Dive Specification</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+            <span className="font-mono text-[10px] text-[#5c2a30]">{`NETRIQ // ${capability.number}`}</span>
           </div>
         </div>
 
@@ -278,7 +317,7 @@ function CapabilityGraphic({ index }: { index: number }) {
   return (
     <svg
       viewBox="0 0 420 140"
-      className="h-36 w-full"
+      className="h-32 w-full"
       aria-hidden="true"
     >
       <line x1="0" y1="70" x2="420" y2="70" stroke="#e8d6bc" strokeWidth="1" />

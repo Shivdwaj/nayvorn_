@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { CheckCircle2, Loader2, AlertCircle, Send } from "lucide-react";
 
 interface FormValues {
@@ -10,25 +10,43 @@ interface FormValues {
   role: string;
   inquiryType: string;
   message: string;
+  website: string; // Honeypot field
 }
 
-const INITIAL_VALUES: FormValues = {
-  fullName: "",
-  workEmail: "",
-  organization: "",
-  role: "",
-  inquiryType: "NetrIQ Platform Briefing",
-  message: "",
-};
+interface ContactFormProps {
+  mode?: "contact" | "demo";
+}
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export function ContactForm() {
-  const [values, setValues] = useState<FormValues>(INITIAL_VALUES);
+export function ContactForm({ mode = "contact" }: ContactFormProps) {
+  const isDemo = mode === "demo";
+  const mountedAtRef = useRef<number>(0);
+
+  useEffect(() => {
+    mountedAtRef.current = Date.now();
+  }, []);
+
+  const initialValues: FormValues = {
+    fullName: "",
+    workEmail: "",
+    organization: "",
+    role: "",
+    inquiryType: isDemo
+      ? "Full NetrIQ Platform Demonstration"
+      : "NetrIQ Platform Briefing",
+    message: "",
+    website: "",
+  };
+
+  const [values, setValues] = useState<FormValues>(initialValues);
   const [errors, setErrors] = useState<Partial<Record<keyof FormValues, string>>>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+  const [submittedInfo, setSubmittedInfo] = useState<{
+    ref: string;
+    message: string;
+  } | null>(null);
 
   const validate = (): Partial<Record<keyof FormValues, string>> => {
     const next: Partial<Record<keyof FormValues, string>> = {};
@@ -42,7 +60,7 @@ export function ContactForm() {
       next.organization = "Please enter your organization name.";
     }
     if (!values.inquiryType.trim()) {
-      next.inquiryType = "Please choose an inquiry topic.";
+      next.inquiryType = "Please choose an area of interest.";
     }
     if (values.message.trim().length < 15) {
       next.message =
@@ -77,7 +95,11 @@ export function ContactForm() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify({
+          ...values,
+          requestType: mode,
+          formAgeMs: Date.now() - mountedAtRef.current,
+        }),
       });
       const data = await response.json();
 
@@ -91,8 +113,13 @@ export function ContactForm() {
         return;
       }
 
-      setSubmittedRef(data.referenceId || "RECEIVED");
-      setValues(INITIAL_VALUES);
+      setSubmittedInfo({
+        ref: data.referenceId || "RECEIVED",
+        message:
+          data.message ||
+          "Your request has been submitted to the Nayvorn team.",
+      });
+      setValues(initialValues);
       setErrors({});
     } catch {
       setSubmitError(
@@ -103,29 +130,31 @@ export function ContactForm() {
     }
   };
 
-  if (submittedRef) {
+  if (submittedInfo) {
     return (
       <div className="border border-[#000000]/20 bg-[#fff5e1] p-8 sm:p-12 text-center">
         <div className="mx-auto flex h-12 w-12 items-center justify-center bg-[#8b0d1a] text-[#fff5e1]">
           <CheckCircle2 className="h-6 w-6" />
         </div>
         <h2 className="mt-5 font-[family-name:var(--font-display)] text-2xl font-normal text-[#000000]">
-          Inquiry Received
+          {isDemo ? "Demonstration Request Received" : "Inquiry Received"}
         </h2>
         <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#4a1b20]">
-          Thank you for contacting Nayvorn. Our team has logged your inquiry and
-          will review your NetrIQ platform questions shortly.
+          {submittedInfo.message}
         </p>
         <div className="mt-5 inline-flex items-center border border-[#8b0d1a]/30 bg-[#f6e8ce] px-4 py-2 font-mono text-xs font-semibold text-[#8b0d1a]">
-          {`REFERENCE ID: ${submittedRef}`}
+          {`REFERENCE ID: ${submittedInfo.ref}`}
         </div>
         <div className="mt-7">
           <button
             type="button"
-            onClick={() => setSubmittedRef(null)}
+            onClick={() => {
+              mountedAtRef.current = Date.now();
+              setSubmittedInfo(null);
+            }}
             className="bg-[#8b0d1a] px-5 py-2.5 font-mono text-xs uppercase tracking-wider text-[#fff5e1] hover:bg-[#000000]"
           >
-            Submit Another Inquiry
+            Submit Another Request
           </button>
         </div>
       </div>
@@ -140,10 +169,12 @@ export function ContactForm() {
     >
       <div className="border-b border-[#8b0d1a]/20 pb-4">
         <h2 className="font-[family-name:var(--font-display)] text-2xl font-normal text-[#000000]">
-          Contact Nayvorn
+          {isDemo ? "Request a NetrIQ Demonstration" : "Contact Nayvorn"}
         </h2>
         <p className="mt-1 text-sm text-[#5c2a30]">
-          Share your security architecture goals or request a NetrIQ briefing.
+          {isDemo
+            ? "Tell us about your telemetry stack and operational priorities so our team can tailor a technical walkthrough."
+            : "Share your security architecture goals or ask a question for the Nayvorn team."}
         </p>
       </div>
 
@@ -156,6 +187,20 @@ export function ContactForm() {
           <span>{submitError}</span>
         </div>
       )}
+
+      {/* Hidden Honeypot Spam Trap */}
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="website">Website</label>
+        <input
+          id="website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={values.website}
+          onChange={handleChange}
+        />
+      </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
@@ -250,7 +295,7 @@ export function ContactForm() {
           htmlFor="inquiryType"
           className="block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2d090d]"
         >
-          Inquiry Topic *
+          Area of Interest *
         </label>
         <select
           id="inquiryType"
@@ -259,19 +304,41 @@ export function ContactForm() {
           onChange={handleChange}
           className="mt-2 w-full border border-[#8b0d1a]/30 bg-[#f6e8ce]/60 px-4 py-3 text-sm text-[#000000] focus:border-[#8b0d1a] focus:bg-[#fff5e1] focus:outline-none"
         >
-          <option value="NetrIQ Platform Briefing">NetrIQ Platform Briefing</option>
-          <option value="Sensor Trust & Telemetry Architecture">
-            Sensor Trust &amp; Telemetry Architecture
-          </option>
-          <option value="ARC & Staged Containment Discussion">
-            ARC &amp; Staged Containment Discussion
-          </option>
-          <option value="SOC / MSSP Partnership Inquiry">
-            SOC / MSSP Partnership Inquiry
-          </option>
-          <option value="Research & Adversarial Testing">
-            Research &amp; Adversarial Testing
-          </option>
+          {isDemo ? (
+            <>
+              <option value="Full NetrIQ Platform Demonstration">
+                Full NetrIQ Platform Demonstration
+              </option>
+              <option value="Sensor Trust & Suricata/Zeek Ingestion Demo">
+                Sensor Trust &amp; Suricata/Zeek Ingestion Demo
+              </option>
+              <option value="ARC & Staged Containment Walkthrough">
+                ARC &amp; Staged Containment Walkthrough
+              </option>
+              <option value="SOC / MSSP Technical Evaluation">
+                SOC / MSSP Technical Evaluation
+              </option>
+              <option value="Adversarial Testing & Lab Evaluation">
+                Adversarial Testing &amp; Lab Evaluation
+              </option>
+            </>
+          ) : (
+            <>
+              <option value="NetrIQ Platform Briefing">NetrIQ Platform Briefing</option>
+              <option value="Sensor Trust & Telemetry Architecture">
+                Sensor Trust &amp; Telemetry Architecture
+              </option>
+              <option value="ARC & Staged Containment Discussion">
+                ARC &amp; Staged Containment Discussion
+              </option>
+              <option value="SOC / MSSP Partnership Inquiry">
+                SOC / MSSP Partnership Inquiry
+              </option>
+              <option value="Research & Adversarial Testing">
+                Research &amp; Adversarial Testing
+              </option>
+            </>
+          )}
         </select>
         {errors.inquiryType && (
           <p className="mt-1.5 text-xs font-medium text-[#8b0d1a]">{errors.inquiryType}</p>
@@ -283,7 +350,7 @@ export function ContactForm() {
           htmlFor="message"
           className="block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2d090d]"
         >
-          Project or Environment Context *
+          {isDemo ? "Environment & Demo Objectives *" : "Project or Environment Context *"}
         </label>
         <textarea
           id="message"
@@ -308,12 +375,14 @@ export function ContactForm() {
         {submitting ? (
           <>
             <Loader2 className="h-4 w-4 animate-spin" />
-            <span>Submitting Inquiry...</span>
+            <span>Submitting Request...</span>
           </>
         ) : (
           <>
             <Send className="h-4 w-4" />
-            <span>Send Message to Nayvorn</span>
+            <span>
+              {isDemo ? "Request NetrIQ Demonstration" : "Send Message to Nayvorn"}
+            </span>
           </>
         )}
       </button>

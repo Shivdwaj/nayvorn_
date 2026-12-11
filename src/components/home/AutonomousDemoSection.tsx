@@ -6,6 +6,7 @@ import {
   Play,
   Pause,
   RotateCcw,
+  SkipBack,
   SkipForward,
   AlertTriangle,
 } from "lucide-react";
@@ -25,6 +26,14 @@ export function AutonomousDemoSection() {
   }, [isPlaying]);
 
   const current = AUTONOMOUS_DEMO_STEPS[stepIndex];
+
+  const handlePrev = () => {
+    setIsPlaying(false);
+    setStepIndex(
+      (prev) =>
+        (prev - 1 + AUTONOMOUS_DEMO_STEPS.length) % AUTONOMOUS_DEMO_STEPS.length
+    );
+  };
 
   const handleNext = () => {
     setIsPlaying(false);
@@ -57,12 +66,12 @@ export function AutonomousDemoSection() {
             tone="crimson"
             eyebrow="AUTONOMOUS DEFENSE SIMULATION"
             title="Respond With Intelligence. Contain With Control."
-            description="Step through an illustrative incident response sequence demonstrating how NetrIQ verifies telemetry, evaluates threat confidence, and directs ARC staged containment."
+            description="Step through a simulated incident sequence illustrating how NetrIQ evaluates sensor telemetry, assesses threat confidence, and directs ARC staged containment. Actual response actions depend on configured integrations and policies."
           />
 
           <div className="inline-flex items-center gap-2.5 self-start border border-[#fff5e1]/40 bg-[#660812] px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#fff5e1] lg:self-end">
             <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-[#fff5e1]" />
-            <span>ILLUSTRATIVE DEMONSTRATION — NOT LIVE CUSTOMER TELEMETRY</span>
+            <span>SIMULATED DATA — ILLUSTRATIVE DEMONSTRATION ONLY</span>
           </div>
         </div>
 
@@ -72,14 +81,14 @@ export function AutonomousDemoSection() {
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#8b0d1a]/20 bg-[#f6e8ce] px-5 py-4">
             <div className="flex items-center gap-3 font-mono text-xs font-semibold tracking-[0.14em] text-[#000000]">
               <span className="h-2 w-2 bg-[#8b0d1a]" />
-              <span>NETRIQ // INCIDENT CONTAINMENT SEQUENCE (DEMO)</span>
+              <span>NETRIQ // INCIDENT CONTAINMENT SIMULATOR</span>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => setIsPlaying(!isPlaying)}
-                className="inline-flex items-center gap-1.5 border border-[#8b0d1a] bg-[#fff5e1] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[#8b0d1a] hover:bg-[#8b0d1a] hover:text-[#fff5e1]"
+                className="inline-flex items-center gap-1.5 border border-[#8b0d1a] bg-[#fff5e1] px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[#8b0d1a] hover:bg-[#8b0d1a] hover:text-[#fff5e1]"
               >
                 {isPlaying ? (
                   <>
@@ -93,15 +102,22 @@ export function AutonomousDemoSection() {
               </button>
               <button
                 type="button"
-                onClick={handleNext}
-                className="inline-flex items-center gap-1.5 border border-[#8b0d1a] bg-[#fff5e1] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[#8b0d1a] hover:bg-[#8b0d1a] hover:text-[#fff5e1]"
+                onClick={handlePrev}
+                className="inline-flex items-center gap-1.5 border border-[#8b0d1a] bg-[#fff5e1] px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[#8b0d1a] hover:bg-[#8b0d1a] hover:text-[#fff5e1]"
               >
-                <SkipForward className="h-3.5 w-3.5" /> STEP
+                <SkipBack className="h-3.5 w-3.5" /> PREV
+              </button>
+              <button
+                type="button"
+                onClick={handleNext}
+                className="inline-flex items-center gap-1.5 border border-[#8b0d1a] bg-[#fff5e1] px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[#8b0d1a] hover:bg-[#8b0d1a] hover:text-[#fff5e1]"
+              >
+                <SkipForward className="h-3.5 w-3.5" /> NEXT
               </button>
               <button
                 type="button"
                 onClick={handleReset}
-                className="inline-flex items-center gap-1.5 bg-[#000000] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[#fff5e1] hover:bg-[#8b0d1a]"
+                className="inline-flex items-center gap-1.5 bg-[#000000] px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-[#fff5e1] hover:bg-[#8b0d1a]"
               >
                 <RotateCcw className="h-3.5 w-3.5" /> RESET
               </button>
@@ -177,15 +193,18 @@ export function AutonomousDemoSection() {
                     <span className="h-1.5 w-1.5 bg-[#fff5e1]" />
                     {current.containmentStage}
                   </span>
-                  <span className="font-mono text-xs text-[#5c2a30]">
-                    {`STEP ${current.step} / ${AUTONOMOUS_DEMO_STEPS.length}`}
-                  </span>
+                  <div className="flex items-center gap-3 font-mono text-xs text-[#5c2a30]">
+                    <span className="border border-[#8b0d1a]/30 bg-[#f6e8ce] px-2.5 py-0.5 text-[10px] font-semibold text-[#8b0d1a]">
+                      {`STATE: ${current.responseState}`}
+                    </span>
+                    <span>{`STEP ${current.step}/${AUTONOMOUS_DEMO_STEPS.length}`}</span>
+                  </div>
                 </div>
 
                 <div className="mt-5 border border-[#8b0d1a]/25 bg-[#f6e8ce] p-5">
                   <div className="mb-3 flex items-center justify-between font-mono text-[10px] tracking-[0.16em] text-[#5c2a30]">
                     <span>SIMULATED TOPOLOGY GRAPH</span>
-                    <span>TARGET NODE: WKSTN-042</span>
+                    <span>SAMPLE HOST: WKSTN-042</span>
                   </div>
 
                   <svg
