@@ -40,6 +40,7 @@ interface SectionHeadingProps {
   title: string;
   description?: string;
   align?: "left" | "center";
+  tone?: "cream" | "crimson";
   className?: string;
 }
 
@@ -48,24 +49,43 @@ export function SectionHeading({
   title,
   description,
   align = "left",
+  tone = "cream",
   className = "",
 }: SectionHeadingProps) {
   const alignment =
     align === "center" ? "text-center mx-auto items-center" : "text-left items-start";
 
+  const isCrimson = tone === "crimson";
+
   return (
     <Reveal className={`flex flex-col max-w-3xl ${alignment} ${className}`}>
-      <div className="inline-flex items-center gap-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-[#b5a79e]">
-        <span className="h-2 w-2 bg-[#8b0d1a] shadow-[0_0_10px_rgba(139,13,26,0.9)]" />
+      <div
+        className={`inline-flex items-center gap-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.22em] ${
+          isCrimson ? "text-[#f2dfc4]" : "text-[#8b0d1a]"
+        }`}
+      >
+        <span
+          className={`h-2 w-2 ${
+            isCrimson ? "bg-[#000000]" : "bg-[#8b0d1a]"
+          }`}
+        />
         <span>{eyebrow}</span>
       </div>
 
-      <h2 className="mt-4 font-[family-name:var(--font-display)] text-3xl font-normal tracking-[-0.025em] text-[#fff5e1] sm:text-4xl lg:text-[3.05rem] lg:leading-[1.08]">
+      <h2
+        className={`mt-4 font-[family-name:var(--font-display)] text-3xl font-normal tracking-[-0.025em] sm:text-4xl lg:text-[3.05rem] lg:leading-[1.08] ${
+          isCrimson ? "text-[#fff5e1]" : "text-[#000000]"
+        }`}
+      >
         {title}
       </h2>
 
       {description && (
-        <p className="mt-5 text-base leading-relaxed text-[#9e948d] sm:text-lg">
+        <p
+          className={`mt-5 text-base leading-relaxed sm:text-lg ${
+            isCrimson ? "text-[#f2dfc4]" : "text-[#5c2a30]"
+          }`}
+        >
           {description}
         </p>
       )}

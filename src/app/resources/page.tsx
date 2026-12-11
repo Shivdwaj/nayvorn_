@@ -64,48 +64,48 @@ export default function ResourcesPage() {
         secondaryCta={{ label: "Request Briefing", href: "/contact" }}
       />
 
-      <section className="bg-[#000000] py-20 lg:py-28">
+      <section className="bg-[#fff5e1] py-20 lg:py-24">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
-          <div className="grid border border-[#8b0d1a]/50 md:grid-cols-2">
+          <div className="grid border border-[#8b0d1a]/30 md:grid-cols-2">
             {RESOURCE_BRIEFS.map((brief) => {
               const Icon = brief.icon;
               return (
                 <article
                   key={brief.code}
-                  className="group relative flex flex-col justify-between border-b border-[#fff5e1]/[0.1] bg-[#080203] p-8 transition-colors hover:bg-[#1a0508] md:odd:border-r"
+                  className="group relative flex flex-col justify-between border-b border-[#8b0d1a]/20 bg-[#fff5e1] p-8 transition-colors hover:bg-[#8b0d1a] md:odd:border-r"
                 >
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 top-0 h-[2px] bg-[#8b0d1a] opacity-0 transition-opacity group-hover:opacity-100"
+                    className="absolute inset-x-0 top-0 h-[3px] bg-[#000000] opacity-0 transition-opacity group-hover:opacity-100"
                   />
 
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="inline-flex items-center gap-2 font-mono text-[11px] text-[#d94151]">
+                      <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold text-[#8b0d1a] group-hover:text-[#f2dfc4]">
                         <FileText className="h-3.5 w-3.5" />
                         <span>{brief.code}</span>
                       </span>
-                      <span className="border border-[#8b0d1a]/60 bg-[#000000] px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-[#b5a79e]">
+                      <span className="border border-[#8b0d1a]/25 bg-[#f6e8ce] px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-[#5c2a30] group-hover:border-[#fff5e1]/30 group-hover:bg-[#6b0913] group-hover:text-[#fff5e1]">
                         {brief.category}
                       </span>
                     </div>
 
-                    <div className="mt-6 flex h-10 w-10 items-center justify-center border border-[#8b0d1a] bg-[#8b0d1a]/25 text-[#fff5e1]">
+                    <div className="mt-6 flex h-10 w-10 items-center justify-center bg-[#8b0d1a] text-[#fff5e1] group-hover:bg-[#000000]">
                       <Icon className="h-5 w-5" />
                     </div>
 
-                    <h2 className="mt-5 font-[family-name:var(--font-display)] text-2xl font-normal text-[#fff5e1]">
+                    <h2 className="mt-5 font-[family-name:var(--font-display)] text-2xl font-normal text-[#000000] group-hover:text-[#fff5e1]">
                       {brief.title}
                     </h2>
-                    <p className="mt-3 text-sm leading-relaxed text-[#9e948d]">
+                    <p className="mt-3 text-sm leading-relaxed text-[#4a1b20] group-hover:text-[#f2dfc4]">
                       {brief.summary}
                     </p>
                   </div>
 
-                  <div className="mt-8 border-t border-[#fff5e1]/[0.1] pt-5">
+                  <div className="mt-8 border-t border-[#8b0d1a]/20 pt-5 group-hover:border-[#fff5e1]/20">
                     <Link
                       href={brief.href}
-                      className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[#fff5e1] hover:text-[#d94151]"
+                      className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#8b0d1a] group-hover:text-[#fff5e1]"
                     >
                       <span>{brief.cta}</span>
                       <ArrowRight className="h-4 w-4" />

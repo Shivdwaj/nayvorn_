@@ -71,7 +71,7 @@ export function HeroNetwork3D({ onPhaseChange }: HeroNetwork3DProps) {
     updateGroupOffset(width);
     scene.add(masterGroup);
 
-    // 1. Multi-strand Signal Trace curved streams (#8b0d1a Crimson + #fff5e1 focal strand)
+    // 1. Multi-strand Signal Trace curved streams (#8b0d1a Crimson + 10% #000000 accent strand)
     const traceGroup = new THREE.Group();
     masterGroup.add(traceGroup);
     const traceLines: THREE.Line[] = [];
@@ -91,9 +91,9 @@ export function HeroNetwork3D({ onPhaseChange }: HeroNetwork3DProps) {
       const pts = curve.getPoints(90);
       const geo = new THREE.BufferGeometry().setFromPoints(pts);
       const mat = new THREE.LineBasicMaterial({
-        color: s === 3 ? 0xfff5e1 : s % 2 === 0 ? 0x8b0d1a : 0x52070f,
+        color: s === 3 ? 0x000000 : 0x8b0d1a,
         transparent: true,
-        opacity: s === 3 ? 0.48 : 0.45,
+        opacity: s === 3 ? 0.52 : 0.36,
       });
       const line = new THREE.Line(geo, mat);
       traceGroup.add(line);
@@ -109,26 +109,26 @@ export function HeroNetwork3D({ onPhaseChange }: HeroNetwork3DProps) {
       color: 0x8b0d1a,
       wireframe: true,
       transparent: true,
-      opacity: 0.75,
+      opacity: 0.78,
     });
     const outerCore = new THREE.Mesh(outerGeo, outerMat);
     coreGroup.add(outerCore);
 
     const innerGeo = new THREE.OctahedronGeometry(0.42, 0);
     const innerMat = new THREE.MeshBasicMaterial({
-      color: 0xfff5e1,
+      color: 0x000000,
       wireframe: true,
       transparent: true,
-      opacity: 0.75,
+      opacity: 0.7,
     });
     const innerCore = new THREE.Mesh(innerGeo, innerMat);
     coreGroup.add(innerCore);
 
-    // Concentric architectural orbital rings
+    // Concentric orbital rings
     const ringConfigs = [
-      { r1: 1.38, r2: 1.395, color: 0xfff5e1, opacity: 0.28, rx: Math.PI / 2.5, ry: 0.3 },
-      { r1: 1.72, r2: 1.735, color: 0x8b0d1a, opacity: 0.55, rx: -Math.PI / 3.4, ry: Math.PI / 4 },
-      { r1: 2.35, r2: 2.365, color: 0x52070f, opacity: 0.4, rx: Math.PI / 5, ry: -Math.PI / 5 },
+      { r1: 1.38, r2: 1.395, color: 0x000000, opacity: 0.25, rx: Math.PI / 2.5, ry: 0.3 },
+      { r1: 1.72, r2: 1.735, color: 0x8b0d1a, opacity: 0.45, rx: -Math.PI / 3.4, ry: Math.PI / 4 },
+      { r1: 2.35, r2: 2.365, color: 0x8b0d1a, opacity: 0.25, rx: Math.PI / 5, ry: -Math.PI / 5 },
     ];
     const rings: THREE.Mesh[] = [];
     ringConfigs.forEach((cfg) => {
@@ -161,7 +161,7 @@ export function HeroNetwork3D({ onPhaseChange }: HeroNetwork3DProps) {
     NODE_COORDS.forEach((coord) => {
       const basePos = new THREE.Vector3(...coord);
       const mat = new THREE.MeshBasicMaterial({
-        color: 0xc92a3b,
+        color: 0x8b0d1a,
         transparent: true,
         opacity: 0.92,
       });
@@ -170,9 +170,9 @@ export function HeroNetwork3D({ onPhaseChange }: HeroNetwork3DProps) {
       coreGroup.add(mesh);
 
       const frameMat = new THREE.LineBasicMaterial({
-        color: 0xfff5e1,
+        color: 0x000000,
         transparent: true,
-        opacity: 0.32,
+        opacity: 0.35,
       });
       const frame = new THREE.LineSegments(frameGeo, frameMat);
       frame.position.copy(basePos);
@@ -185,7 +185,7 @@ export function HeroNetwork3D({ onPhaseChange }: HeroNetwork3DProps) {
     const targetIdx = 4;
     const cageGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(0.56, 0.56, 0.56));
     const cageMat = new THREE.LineBasicMaterial({
-      color: 0xfff5e1,
+      color: 0x000000,
       transparent: true,
       opacity: 0,
     });
@@ -205,7 +205,7 @@ export function HeroNetwork3D({ onPhaseChange }: HeroNetwork3DProps) {
       const mat = new THREE.LineBasicMaterial({
         color: 0x8b0d1a,
         transparent: true,
-        opacity: 0.45,
+        opacity: 0.38,
       });
       coreGroup.add(new THREE.Line(geo, mat));
       radialLines.push({ mat });
@@ -216,14 +216,14 @@ export function HeroNetwork3D({ onPhaseChange }: HeroNetwork3DProps) {
         next.basePos.clone(),
       ]);
       const crossMat = new THREE.LineBasicMaterial({
-        color: 0x3b050b,
+        color: 0x8b0d1a,
         transparent: true,
-        opacity: 0.5,
+        opacity: 0.22,
       });
       coreGroup.add(new THREE.Line(crossGeo, crossMat));
     });
 
-    // 5. Flowing Particles (Cream #fff5e1 packets)
+    // 5. Flowing Particles (10% Black + Crimson data packets on Cream)
     const streamParticlesCount = traceCurves.length * 4 + edgePairs.length * 2;
     const pGeo = new THREE.BufferGeometry();
     const pPositions = new Float32Array(streamParticlesCount * 3);
@@ -237,16 +237,16 @@ export function HeroNetwork3D({ onPhaseChange }: HeroNetwork3DProps) {
 
     pGeo.setAttribute("position", new THREE.BufferAttribute(pPositions, 3));
     const pMat = new THREE.PointsMaterial({
-      color: 0xfff5e1,
-      size: 0.065,
+      color: 0x000000,
+      size: 0.068,
       transparent: true,
-      opacity: 0.92,
+      opacity: 0.88,
     });
     const particles = new THREE.Points(pGeo, pMat);
     masterGroup.add(particles);
 
     // 6. Subtle Crimson Dust
-    const dustCount = 130;
+    const dustCount = 120;
     const dustGeo = new THREE.BufferGeometry();
     const dustPos = new Float32Array(dustCount * 3);
     for (let i = 0; i < dustCount; i++) {
@@ -259,7 +259,7 @@ export function HeroNetwork3D({ onPhaseChange }: HeroNetwork3DProps) {
       color: 0x8b0d1a,
       size: 0.028,
       transparent: true,
-      opacity: 0.45,
+      opacity: 0.32,
     });
     const dust = new THREE.Points(dustGeo, dustMat);
     scene.add(dust);
@@ -312,28 +312,28 @@ export function HeroNetwork3D({ onPhaseChange }: HeroNetwork3DProps) {
 
       if (cycle >= 4.0 && cycle < 7.0) {
         nextPhase = "ANOMALY DETECTED";
-        targetNode.mat.color.setHex(0xff4d5a);
-        targetNode.frameMat.color.setHex(0xfff5e1);
+        targetNode.mat.color.setHex(0xc41628);
+        targetNode.frameMat.color.setHex(0x000000);
         targetNode.frameMat.opacity = 0.85;
-        targetEdge.mat.color.setHex(0xff4d5a);
+        targetEdge.mat.color.setHex(0xc41628);
         targetEdge.mat.opacity = 0.85;
         cageMat.opacity = 0;
       } else if (cycle >= 7.0) {
         nextPhase = "STAGED ISOLATION";
-        targetNode.mat.color.setHex(0x8b0d1a);
-        targetNode.frameMat.color.setHex(0xfff5e1);
+        targetNode.mat.color.setHex(0x000000);
+        targetNode.frameMat.color.setHex(0x8b0d1a);
         targetNode.frameMat.opacity = 0.95;
-        targetEdge.mat.color.setHex(0xfff5e1);
+        targetEdge.mat.color.setHex(0x000000);
         targetEdge.mat.opacity = 0.25;
         cageMat.opacity = 0.95;
         isolationCage.rotation.y = elapsed * 1.1;
         isolationCage.rotation.x = elapsed * 0.7;
       } else {
-        targetNode.mat.color.setHex(0xc92a3b);
-        targetNode.frameMat.color.setHex(0xfff5e1);
-        targetNode.frameMat.opacity = 0.32;
+        targetNode.mat.color.setHex(0x8b0d1a);
+        targetNode.frameMat.color.setHex(0x000000);
+        targetNode.frameMat.opacity = 0.35;
         targetEdge.mat.color.setHex(0x8b0d1a);
-        targetEdge.mat.opacity = 0.45;
+        targetEdge.mat.opacity = 0.38;
         cageMat.opacity = 0;
       }
 
@@ -398,7 +398,7 @@ export function HeroNetwork3D({ onPhaseChange }: HeroNetwork3DProps) {
     return (
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_72%_48%,rgba(139,13,26,0.32),rgba(0,0,0,0.95)_68%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_72%_48%,rgba(139,13,26,0.18),rgba(255,245,225,0.95)_68%)]"
       />
     );
   }

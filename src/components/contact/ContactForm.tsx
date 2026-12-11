@@ -105,25 +105,25 @@ export function ContactForm() {
 
   if (submittedRef) {
     return (
-      <div className="border border-[#8b0d1a]/60 bg-[#080203] p-8 sm:p-12 text-center">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center border border-[#8b0d1a] bg-[#8b0d1a]/25 text-[#fff5e1]">
+      <div className="border border-[#000000]/20 bg-[#fff5e1] p-8 sm:p-12 text-center">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center bg-[#8b0d1a] text-[#fff5e1]">
           <CheckCircle2 className="h-6 w-6" />
         </div>
-        <h2 className="mt-5 font-[family-name:var(--font-display)] text-2xl font-normal text-[#fff5e1]">
+        <h2 className="mt-5 font-[family-name:var(--font-display)] text-2xl font-normal text-[#000000]">
           Inquiry Received
         </h2>
-        <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#9e948d]">
+        <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#4a1b20]">
           Thank you for contacting Nayvorn. Our team has logged your inquiry and
           will review your NetrIQ platform questions shortly.
         </p>
-        <div className="mt-5 inline-flex items-center border border-[#8b0d1a] bg-[#000000] px-4 py-2 font-mono text-xs text-[#fff5e1]">
+        <div className="mt-5 inline-flex items-center border border-[#8b0d1a]/30 bg-[#f6e8ce] px-4 py-2 font-mono text-xs font-semibold text-[#8b0d1a]">
           {`REFERENCE ID: ${submittedRef}`}
         </div>
         <div className="mt-7">
           <button
             type="button"
             onClick={() => setSubmittedRef(null)}
-            className="border border-[#8b0d1a] bg-[#8b0d1a]/25 px-5 py-2.5 font-mono text-xs uppercase tracking-wider text-[#fff5e1] hover:bg-[#8b0d1a]"
+            className="bg-[#8b0d1a] px-5 py-2.5 font-mono text-xs uppercase tracking-wider text-[#fff5e1] hover:bg-[#000000]"
           >
             Submit Another Inquiry
           </button>
@@ -136,13 +136,13 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="border border-[#8b0d1a]/55 bg-[#080203] p-6 sm:p-8 space-y-5"
+      className="border border-[#000000]/20 bg-[#fff5e1] p-6 sm:p-8 space-y-5"
     >
-      <div className="border-b border-[#fff5e1]/[0.1] pb-4">
-        <h2 className="font-[family-name:var(--font-display)] text-2xl font-normal text-[#fff5e1]">
+      <div className="border-b border-[#8b0d1a]/20 pb-4">
+        <h2 className="font-[family-name:var(--font-display)] text-2xl font-normal text-[#000000]">
           Contact Nayvorn
         </h2>
-        <p className="mt-1 text-sm text-[#9e948d]">
+        <p className="mt-1 text-sm text-[#5c2a30]">
           Share your security architecture goals or request a NetrIQ briefing.
         </p>
       </div>
@@ -150,9 +150,9 @@ export function ContactForm() {
       {submitError && (
         <div
           role="alert"
-          className="flex items-center gap-2.5 border border-[#d94151] bg-[#8b0d1a]/25 px-4 py-3 text-sm text-[#fff5e1]"
+          className="flex items-center gap-2.5 border border-[#8b0d1a] bg-[#8b0d1a]/10 px-4 py-3 text-sm text-[#8b0d1a]"
         >
-          <AlertCircle className="h-4 w-4 shrink-0 text-[#d94151]" />
+          <AlertCircle className="h-4 w-4 shrink-0 text-[#8b0d1a]" />
           <span>{submitError}</span>
         </div>
       )}
@@ -161,7 +161,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="fullName"
-            className="block font-mono text-[11px] uppercase tracking-[0.14em] text-[#b5a79e]"
+            className="block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2d090d]"
           >
             Full Name *
           </label>
@@ -173,17 +173,17 @@ export function ContactForm() {
             onChange={handleChange}
             placeholder="Alex Morgan"
             aria-invalid={Boolean(errors.fullName)}
-            className="mt-2 w-full border border-[#fff5e1]/[0.15] bg-[#000000] px-4 py-3 text-sm text-[#fff5e1] placeholder:text-[#635852] focus:border-[#8b0d1a] focus:outline-none"
+            className="mt-2 w-full border border-[#8b0d1a]/30 bg-[#f6e8ce]/60 px-4 py-3 text-sm text-[#000000] placeholder:text-[#8a5d62] focus:border-[#8b0d1a] focus:bg-[#fff5e1] focus:outline-none"
           />
           {errors.fullName && (
-            <p className="mt-1.5 text-xs text-[#d94151]">{errors.fullName}</p>
+            <p className="mt-1.5 text-xs font-medium text-[#8b0d1a]">{errors.fullName}</p>
           )}
         </div>
 
         <div>
           <label
             htmlFor="workEmail"
-            className="block font-mono text-[11px] uppercase tracking-[0.14em] text-[#b5a79e]"
+            className="block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2d090d]"
           >
             Work Email *
           </label>
@@ -195,10 +195,10 @@ export function ContactForm() {
             onChange={handleChange}
             placeholder="alex@organization.com"
             aria-invalid={Boolean(errors.workEmail)}
-            className="mt-2 w-full border border-[#fff5e1]/[0.15] bg-[#000000] px-4 py-3 text-sm text-[#fff5e1] placeholder:text-[#635852] focus:border-[#8b0d1a] focus:outline-none"
+            className="mt-2 w-full border border-[#8b0d1a]/30 bg-[#f6e8ce]/60 px-4 py-3 text-sm text-[#000000] placeholder:text-[#8a5d62] focus:border-[#8b0d1a] focus:bg-[#fff5e1] focus:outline-none"
           />
           {errors.workEmail && (
-            <p className="mt-1.5 text-xs text-[#d94151]">{errors.workEmail}</p>
+            <p className="mt-1.5 text-xs font-medium text-[#8b0d1a]">{errors.workEmail}</p>
           )}
         </div>
       </div>
@@ -207,7 +207,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="organization"
-            className="block font-mono text-[11px] uppercase tracking-[0.14em] text-[#b5a79e]"
+            className="block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2d090d]"
           >
             Organization *
           </label>
@@ -219,17 +219,17 @@ export function ContactForm() {
             onChange={handleChange}
             placeholder="Organization name"
             aria-invalid={Boolean(errors.organization)}
-            className="mt-2 w-full border border-[#fff5e1]/[0.15] bg-[#000000] px-4 py-3 text-sm text-[#fff5e1] placeholder:text-[#635852] focus:border-[#8b0d1a] focus:outline-none"
+            className="mt-2 w-full border border-[#8b0d1a]/30 bg-[#f6e8ce]/60 px-4 py-3 text-sm text-[#000000] placeholder:text-[#8a5d62] focus:border-[#8b0d1a] focus:bg-[#fff5e1] focus:outline-none"
           />
           {errors.organization && (
-            <p className="mt-1.5 text-xs text-[#d94151]">{errors.organization}</p>
+            <p className="mt-1.5 text-xs font-medium text-[#8b0d1a]">{errors.organization}</p>
           )}
         </div>
 
         <div>
           <label
             htmlFor="role"
-            className="block font-mono text-[11px] uppercase tracking-[0.14em] text-[#b5a79e]"
+            className="block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2d090d]"
           >
             Role / Team
           </label>
@@ -240,7 +240,7 @@ export function ContactForm() {
             value={values.role}
             onChange={handleChange}
             placeholder="e.g., SOC Lead, Network Security"
-            className="mt-2 w-full border border-[#fff5e1]/[0.15] bg-[#000000] px-4 py-3 text-sm text-[#fff5e1] placeholder:text-[#635852] focus:border-[#8b0d1a] focus:outline-none"
+            className="mt-2 w-full border border-[#8b0d1a]/30 bg-[#f6e8ce]/60 px-4 py-3 text-sm text-[#000000] placeholder:text-[#8a5d62] focus:border-[#8b0d1a] focus:bg-[#fff5e1] focus:outline-none"
           />
         </div>
       </div>
@@ -248,7 +248,7 @@ export function ContactForm() {
       <div>
         <label
           htmlFor="inquiryType"
-          className="block font-mono text-[11px] uppercase tracking-[0.14em] text-[#b5a79e]"
+          className="block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2d090d]"
         >
           Inquiry Topic *
         </label>
@@ -257,7 +257,7 @@ export function ContactForm() {
           name="inquiryType"
           value={values.inquiryType}
           onChange={handleChange}
-          className="mt-2 w-full border border-[#fff5e1]/[0.15] bg-[#000000] px-4 py-3 text-sm text-[#fff5e1] focus:border-[#8b0d1a] focus:outline-none"
+          className="mt-2 w-full border border-[#8b0d1a]/30 bg-[#f6e8ce]/60 px-4 py-3 text-sm text-[#000000] focus:border-[#8b0d1a] focus:bg-[#fff5e1] focus:outline-none"
         >
           <option value="NetrIQ Platform Briefing">NetrIQ Platform Briefing</option>
           <option value="Sensor Trust & Telemetry Architecture">
@@ -274,14 +274,14 @@ export function ContactForm() {
           </option>
         </select>
         {errors.inquiryType && (
-          <p className="mt-1.5 text-xs text-[#d94151]">{errors.inquiryType}</p>
+          <p className="mt-1.5 text-xs font-medium text-[#8b0d1a]">{errors.inquiryType}</p>
         )}
       </div>
 
       <div>
         <label
           htmlFor="message"
-          className="block font-mono text-[11px] uppercase tracking-[0.14em] text-[#b5a79e]"
+          className="block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2d090d]"
         >
           Project or Environment Context *
         </label>
@@ -293,17 +293,17 @@ export function ContactForm() {
           onChange={handleChange}
           placeholder="Tell us about your network environment, telemetry stack (e.g., Suricata, Zeek), or questions for our team..."
           aria-invalid={Boolean(errors.message)}
-          className="mt-2 w-full border border-[#fff5e1]/[0.15] bg-[#000000] px-4 py-3 text-sm text-[#fff5e1] placeholder:text-[#635852] focus:border-[#8b0d1a] focus:outline-none"
+          className="mt-2 w-full border border-[#8b0d1a]/30 bg-[#f6e8ce]/60 px-4 py-3 text-sm text-[#000000] placeholder:text-[#8a5d62] focus:border-[#8b0d1a] focus:bg-[#fff5e1] focus:outline-none"
         />
         {errors.message && (
-          <p className="mt-1.5 text-xs text-[#d94151]">{errors.message}</p>
+          <p className="mt-1.5 text-xs font-medium text-[#8b0d1a]">{errors.message}</p>
         )}
       </div>
 
       <button
         type="submit"
         disabled={submitting}
-        className="inline-flex w-full items-center justify-center gap-2.5 bg-[#fff5e1] px-6 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#000000] transition-all hover:bg-[#efe1c6] disabled:opacity-60"
+        className="inline-flex w-full items-center justify-center gap-2.5 bg-[#8b0d1a] px-6 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#fff5e1] transition-all hover:bg-[#000000] disabled:opacity-60"
       >
         {submitting ? (
           <>

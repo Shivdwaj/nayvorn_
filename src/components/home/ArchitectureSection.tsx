@@ -23,15 +23,16 @@ export function ArchitectureSection() {
   return (
     <section
       id="architecture"
-      className="relative border-t border-[#8b0d1a]/40 bg-[#080203] py-16 lg:py-20"
+      className="relative border-t border-[#000000]/20 bg-[#8b0d1a] py-16 lg:py-20"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-trace-grid opacity-45"
+        className="pointer-events-none absolute inset-0 bg-trace-grid-crimson opacity-50"
       />
 
       <div className="relative mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
         <SectionHeading
+          tone="crimson"
           eyebrow="SYSTEM ARCHITECTURE"
           title="From Network Signals to Intelligent Defense."
           description="Follow how telemetry moves from the network environment through sensor validation, analysis, watchdog monitoring, and ARC staged containment—protected by a hardened control plane."
@@ -52,24 +53,24 @@ export function ArchitectureSection() {
             <div
               className={`relative border p-4 sm:p-5 transition-all ${
                 selection.type === "self-defense"
-                  ? "border-[#fff5e1] bg-[#1c0508]"
-                  : "border-[#8b0d1a] bg-[#000000]/95"
+                  ? "border-[#000000] bg-[#660812]"
+                  : "border-[#fff5e1]/45 bg-[#6e0913]"
               }`}
             >
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#8b0d1a]/40 pb-3">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#fff5e1]/20 pb-3">
                 <button
                   type="button"
                   onClick={() => setSelection({ type: "self-defense" })}
                   className="inline-flex items-center gap-3 text-left group"
                 >
-                  <span className="flex h-7 w-7 items-center justify-center border border-[#8b0d1a] bg-[#8b0d1a]/25 text-[#fff5e1]">
+                  <span className="flex h-7 w-7 items-center justify-center bg-[#000000] text-[#fff5e1]">
                     <Shield className="h-3.5 w-3.5" />
                   </span>
                   <span>
                     <span className="block font-mono text-[11px] font-semibold tracking-[0.16em] text-[#fff5e1]">
                       SELF-DEFENSE ARCHITECTURE
                     </span>
-                    <span className="block text-[11px] text-[#9e948d]">
+                    <span className="block text-[11px] text-[#f2dfc4]">
                       Protective layer surrounding the core security control plane
                     </span>
                   </span>
@@ -77,7 +78,7 @@ export function ArchitectureSection() {
                 <button
                   type="button"
                   onClick={() => setSelection({ type: "self-defense" })}
-                  className="border border-[#8b0d1a] bg-[#8b0d1a]/25 px-2.5 py-1 font-mono text-[10px] tracking-[0.14em] text-[#fff5e1] hover:bg-[#fff5e1] hover:text-[#000000]"
+                  className="bg-[#fff5e1] px-2.5 py-1 font-mono text-[10px] font-semibold tracking-[0.14em] text-[#8b0d1a] hover:bg-[#000000] hover:text-[#fff5e1]"
                 >
                   INSPECT LAYER
                 </button>
@@ -119,38 +120,38 @@ export function ArchitectureSection() {
               onClick={() => setSelection({ type: "adversarial" })}
               className={`mt-3 flex w-full flex-wrap items-center justify-between gap-4 border p-4 text-left transition-all ${
                 selection.type === "adversarial"
-                  ? "border-[#fff5e1] bg-[#8b0d1a]/30"
-                  : "border-[#8b0d1a]/65 bg-[#120406] hover:border-[#fff5e1]/50"
+                  ? "border-[#000000] bg-[#fff5e1] text-[#000000]"
+                  : "border-[#fff5e1]/45 bg-[#660812] text-[#fff5e1] hover:bg-[#fff5e1] hover:text-[#000000]"
               }`}
             >
               <div className="flex items-center gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-[#8b0d1a] bg-[#000000] text-[#fff5e1]">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center bg-[#000000] text-[#fff5e1]">
                   <Crosshair className="h-4 w-4" />
                 </span>
                 <div>
-                  <div className="font-mono text-xs font-semibold tracking-[0.14em] text-[#fff5e1]">
+                  <div className="font-mono text-xs font-semibold tracking-[0.14em]">
                     ADVERSARIAL TESTING // PLATFORM-WIDE VALIDATION
                   </div>
-                  <p className="mt-0.5 text-xs text-[#9e948d]">
+                  <p className="mt-0.5 text-xs opacity-80">
                     Exercises detection, sensor trust, and ARC across all modules
                   </p>
                 </div>
               </div>
-              <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.16em] text-[#d94151]">
+              <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-[0.16em]">
                 INSPECT <ArrowRight className="h-3.5 w-3.5" />
               </span>
             </button>
           </div>
 
-          {/* Right Inspector Panel */}
+          {/* Right Cream Inspector Card */}
           <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <div className="border border-[#8b0d1a]/55 bg-[#000000]">
-              <div className="h-[2px] w-full trace-glow-line" />
-              <div className="flex items-center justify-between border-b border-[#fff5e1]/[0.08] px-6 py-4">
-                <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#fff5e1]">
+            <div className="border border-[#000000]/25 bg-[#fff5e1]">
+              <div className="h-[3px] w-full bg-[#000000]" />
+              <div className="flex items-center justify-between border-b border-[#8b0d1a]/20 px-6 py-4">
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8b0d1a]">
                   Architecture Inspector
                 </span>
-                <span className="font-mono text-[10px] text-[#766d66]">
+                <span className="font-mono text-[10px] text-[#5c2a30]">
                   SELECT ANY STAGE
                 </span>
               </div>
@@ -158,27 +159,27 @@ export function ArchitectureSection() {
               <div className="p-6 sm:p-8">
                 {activeStage ? (
                   <div>
-                    <div className="font-mono text-xs text-[#d94151]">
+                    <div className="font-mono text-xs font-semibold text-[#8b0d1a]">
                       {`STAGE ${activeStage.step} // ${activeStage.shortLabel}`}
                     </div>
-                    <h3 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-normal text-[#fff5e1]">
+                    <h3 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-normal text-[#000000]">
                       {activeStage.title}
                     </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-[#9e948d]">
+                    <p className="mt-3 text-sm leading-relaxed text-[#4a1b20]">
                       {activeStage.description}
                     </p>
 
                     <div className="mt-7 space-y-3">
-                      <div className="border border-[#fff5e1]/[0.1] bg-[#0b0405] p-4">
-                        <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8a7f78]">
+                      <div className="border border-[#8b0d1a]/20 bg-[#f6e8ce] p-4">
+                        <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#5c2a30]">
                           Incoming Signals
                         </div>
-                        <p className="mt-1.5 text-sm text-[#b5a79e]">
+                        <p className="mt-1.5 text-sm text-[#000000]">
                           {activeStage.inputs}
                         </p>
                       </div>
-                      <div className="border border-[#8b0d1a]/70 bg-[#8b0d1a]/15 p-4">
-                        <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#fff5e1]">
+                      <div className="border border-[#8b0d1a] bg-[#8b0d1a] p-4">
+                        <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#f2dfc4]">
                           Stage Output
                         </div>
                         <p className="mt-1.5 text-sm text-[#fff5e1]">
@@ -189,23 +190,23 @@ export function ArchitectureSection() {
                   </div>
                 ) : selection.type === "self-defense" ? (
                   <div>
-                    <div className="font-mono text-xs text-[#d94151]">
+                    <div className="font-mono text-xs font-semibold text-[#8b0d1a]">
                       {"PROTECTIVE LAYER // CONTROL PLANE"}
                     </div>
-                    <h3 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-normal text-[#fff5e1]">
+                    <h3 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-normal text-[#000000]">
                       Self-Defense Architecture
                     </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-[#9e948d]">
+                    <p className="mt-3 text-sm leading-relaxed text-[#4a1b20]">
                       Surrounds NetrIQ&apos;s ingestion, trust, analysis,
                       watchdog, and response subsystems as a protective layer—helping
                       safeguard the security control plane itself from tampering
                       or interference.
                     </p>
-                    <div className="mt-7 border border-[#8b0d1a]/70 bg-[#8b0d1a]/15 p-4">
-                      <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#fff5e1]">
+                    <div className="mt-7 border border-[#8b0d1a] bg-[#8b0d1a] p-4">
+                      <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#f2dfc4]">
                         Control-Plane Integrity
                       </div>
-                      <p className="mt-1.5 text-sm text-[#b5a79e]">
+                      <p className="mt-1.5 text-sm text-[#fff5e1]">
                         Ensures autonomous containment directives originate from
                         a verified, protected platform state.
                       </p>
@@ -213,22 +214,22 @@ export function ArchitectureSection() {
                   </div>
                 ) : (
                   <div>
-                    <div className="font-mono text-xs text-[#d94151]">
+                    <div className="font-mono text-xs font-semibold text-[#8b0d1a]">
                       {"VALIDATION CAPABILITY // PLATFORM-WIDE"}
                     </div>
-                    <h3 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-normal text-[#fff5e1]">
+                    <h3 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-normal text-[#000000]">
                       Adversarial Testing
                     </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-[#9e948d]">
+                    <p className="mt-3 text-sm leading-relaxed text-[#4a1b20]">
                       Spans across the NetrIQ platform to test detection logic,
                       sensor trust thresholds, watchdog alerting, and ARC staged
                       containment under adversarial scenarios.
                     </p>
-                    <div className="mt-7 border border-[#8b0d1a]/70 bg-[#8b0d1a]/15 p-4">
-                      <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#fff5e1]">
+                    <div className="mt-7 border border-[#000000] bg-[#000000] p-4">
+                      <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#f2dfc4]">
                         Resilience Verification
                       </div>
-                      <p className="mt-1.5 text-sm text-[#b5a79e]">
+                      <p className="mt-1.5 text-sm text-[#fff5e1]">
                         Validates policy behavior and defensive readiness before
                         live incidents occur.
                       </p>
@@ -263,32 +264,32 @@ function StageRow({
         compact ? "px-4 py-3" : "px-5 py-4"
       } ${
         selected
-          ? "border-[#fff5e1]/60 bg-[#280408]"
-          : "border-[#fff5e1]/[0.1] bg-[#0b0405] hover:border-[#8b0d1a] hover:bg-[#160507]"
+          ? "border-[#000000] bg-[#fff5e1] text-[#000000]"
+          : "border-[#fff5e1]/30 bg-[#740a15] text-[#fff5e1] hover:bg-[#fff5e1] hover:text-[#000000]"
       }`}
     >
       <div className="flex items-center gap-3.5 min-w-0">
         <span
           className={`flex h-7 w-7 shrink-0 items-center justify-center font-mono text-[11px] font-semibold ${
             selected
-              ? "bg-[#fff5e1] text-[#000000]"
-              : "border border-[#8b0d1a]/70 bg-[#000000] text-[#b5a79e]"
+              ? "bg-[#8b0d1a] text-[#fff5e1]"
+              : "bg-[#000000] text-[#fff5e1]"
           }`}
         >
           {stage.step}
         </span>
         <div className="min-w-0">
-          <div className="truncate font-mono text-[11px] font-semibold tracking-[0.12em] text-[#fff5e1]">
+          <div className="truncate font-mono text-[11px] font-semibold tracking-[0.12em]">
             {stage.shortLabel}
           </div>
           {!compact && (
-            <div className="mt-0.5 text-xs text-[#9e948d]">{stage.title}</div>
+            <div className="mt-0.5 text-xs opacity-75">{stage.title}</div>
           )}
         </div>
       </div>
       <span
         className={`shrink-0 font-mono text-[10px] tracking-[0.14em] ${
-          selected ? "text-[#fff5e1]" : "text-[#766d66] group-hover:text-[#b5a79e]"
+          selected ? "text-[#8b0d1a] font-semibold" : "opacity-75"
         }`}
       >
         {selected ? "ACTIVE" : "INSPECT"}
@@ -312,14 +313,14 @@ function TraceConnector({
       aria-hidden="true"
     >
       <motion.div
-        animate={{ y: [0, 3, 0], opacity: [0.45, 1, 0.45] }}
+        animate={{ y: [0, 3, 0], opacity: [0.65, 1, 0.65] }}
         transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-        className="text-[#8b0d1a]"
+        className="text-[#fff5e1]"
       >
         <ArrowDown className={compact ? "h-3.5 w-3.5" : "h-4 w-4"} />
       </motion.div>
       {label && (
-        <span className="font-mono text-[10px] tracking-[0.18em] text-[#766d66]">
+        <span className="font-mono text-[10px] tracking-[0.18em] text-[#f2dfc4]">
           {label}
         </span>
       )}

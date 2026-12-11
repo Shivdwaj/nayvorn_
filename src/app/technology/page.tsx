@@ -22,22 +22,22 @@ export default function TechnologyPage() {
         secondaryCta={{ label: "Request Architecture Briefing", href: "/contact" }}
       />
 
-      <section className="border-b border-[#8b0d1a]/40 bg-[#000000] py-20 lg:py-24">
+      <section className="border-b border-[#8b0d1a]/25 bg-[#fff5e1] py-20 lg:py-24">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-10">
-          <div className="border border-[#8b0d1a]/50 divide-y divide-[#fff5e1]/[0.1]">
+          <div className="border border-[#8b0d1a]/30 divide-y divide-[#8b0d1a]/20">
             <div
               id="sensor-trust"
-              className="scroll-mt-24 grid gap-8 bg-[#080203] p-7 sm:p-10 lg:grid-cols-12 lg:items-center"
+              className="scroll-mt-24 grid gap-8 bg-[#fff5e1] p-7 sm:p-10 lg:grid-cols-12 lg:items-center"
             >
               <div className="lg:col-span-8">
-                <div className="inline-flex items-center gap-2 font-mono text-xs text-[#d94151]">
+                <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[#8b0d1a]">
                   <ShieldCheck className="h-4 w-4" />
                   <span>SENSOR TRUST ENGINE</span>
                 </div>
-                <h2 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-normal tracking-tight text-[#fff5e1] sm:text-3xl">
+                <h2 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-normal tracking-tight text-[#000000] sm:text-3xl">
                   Validating Telemetry Before Decisions Are Made
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-[#9e948d] sm:text-base">
+                <p className="mt-3 text-sm leading-relaxed text-[#4a1b20] sm:text-base">
                   NetrIQ ingests network telemetry from supported sensors including
                   Suricata and Zeek, then evaluates collector reliability and
                   feed continuity through the Sensor Trust Engine. Suspicious
@@ -46,8 +46,8 @@ export default function TechnologyPage() {
                   telemetry as ground truth.
                 </p>
               </div>
-              <div className="lg:col-span-4 border border-[#8b0d1a]/50 bg-[#000000] p-5 font-mono text-xs text-[#b5a79e] space-y-2.5">
-                <div className="text-[#fff5e1]">SUPPORTED INGESTION</div>
+              <div className="lg:col-span-4 bg-[#8b0d1a] p-5 font-mono text-xs text-[#f2dfc4] space-y-2.5">
+                <div className="text-[#fff5e1] font-semibold">SUPPORTED INGESTION</div>
                 <div>• Suricata alert &amp; event streams</div>
                 <div>• Zeek protocol &amp; connection logs</div>
                 <div>• Continuous collector health signals</div>
@@ -56,17 +56,17 @@ export default function TechnologyPage() {
 
             <div
               id="arc"
-              className="scroll-mt-24 grid gap-8 bg-[#080203] p-7 sm:p-10 lg:grid-cols-12 lg:items-center"
+              className="scroll-mt-24 grid gap-8 bg-[#f6e8ce] p-7 sm:p-10 lg:grid-cols-12 lg:items-center"
             >
               <div className="lg:col-span-8">
-                <div className="inline-flex items-center gap-2 font-mono text-xs text-[#d94151]">
+                <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[#8b0d1a]">
                   <Cpu className="h-4 w-4" />
                   <span>AUTONOMOUS RESPONSE CONTROLLER (ARC)</span>
                 </div>
-                <h2 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-normal tracking-tight text-[#fff5e1] sm:text-3xl">
+                <h2 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-normal tracking-tight text-[#000000] sm:text-3xl">
                   Graduated, Safety-Checked Staged Containment
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-[#9e948d] sm:text-base">
+                <p className="mt-3 text-sm leading-relaxed text-[#4a1b20] sm:text-base">
                   Rather than forcing defenders into slow manual queues or rigid
                   all-or-nothing blocking, ARC coordinates controlled autonomous
                   responses by evaluating threat confidence, sensor trust status,
@@ -74,24 +74,24 @@ export default function TechnologyPage() {
                   applies proportionate measures tailored to severity and risk.
                 </p>
               </div>
-              <div className="lg:col-span-4 border border-[#8b0d1a]/50 bg-[#000000] p-5 font-mono text-xs text-[#b5a79e] space-y-2.5">
-                <div className="text-[#fff5e1]">CONTAINMENT PRINCIPLES</div>
+              <div className="lg:col-span-4 bg-[#8b0d1a] p-5 font-mono text-xs text-[#f2dfc4] space-y-2.5">
+                <div className="text-[#fff5e1] font-semibold">CONTAINMENT PRINCIPLES</div>
                 <div>• Severity &amp; confidence weighted</div>
                 <div>• Sensor-trust gated execution</div>
                 <div>• Graduated, reversible isolation</div>
               </div>
             </div>
 
-            <div id="resilience" className="scroll-mt-24 grid divide-y divide-[#fff5e1]/[0.1] lg:grid-cols-2 lg:divide-y-0 lg:divide-x">
-              <div className="bg-[#080203] p-7 sm:p-10">
-                <div className="inline-flex items-center gap-2 font-mono text-xs text-[#d94151]">
+            <div id="resilience" className="scroll-mt-24 grid divide-y divide-[#8b0d1a]/20 lg:grid-cols-2 lg:divide-y-0 lg:divide-x">
+              <div className="bg-[#fff5e1] p-7 sm:p-10">
+                <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[#8b0d1a]">
                   <Lock className="h-4 w-4" />
                   <span>SELF-DEFENSE ARCHITECTURE</span>
                 </div>
-                <h3 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-normal text-[#fff5e1]">
+                <h3 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-normal text-[#000000]">
                   Control-Plane Integrity
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#9e948d]">
+                <p className="mt-3 text-sm leading-relaxed text-[#4a1b20]">
                   Security infrastructure is itself a high-value target. NetrIQ
                   incorporates a Self-Defense Architecture designed to protect
                   critical platform components and preserve control-plane
@@ -99,15 +99,15 @@ export default function TechnologyPage() {
                 </p>
               </div>
 
-              <div className="bg-[#080203] p-7 sm:p-10">
-                <div className="inline-flex items-center gap-2 font-mono text-xs text-[#d94151]">
-                  <Crosshair className="h-4 w-4" />
+              <div className="bg-[#fff5e1] p-7 sm:p-10">
+                <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[#000000]">
+                  <Crosshair className="h-4 w-4 text-[#8b0d1a]" />
                   <span>ADVERSARIAL TESTING</span>
                 </div>
-                <h3 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-normal text-[#fff5e1]">
+                <h3 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-normal text-[#000000]">
                   Continuous Resilience Validation
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#9e948d]">
+                <p className="mt-3 text-sm leading-relaxed text-[#4a1b20]">
                   NetrIQ evaluates its own defensive chain against structured
                   adversarial scenarios—exercising telemetry ingestion, sensor
                   trust scoring, watchdog sweeps, and ARC response logic to

@@ -50,9 +50,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${sora.variable} ${jetbrainsMono.variable} dark h-full`}
+      className={`${inter.variable} ${sora.variable} ${jetbrainsMono.variable} h-full`}
     >
-      <body className="min-h-full flex flex-col bg-[#000000] text-[#fff5e1] antialiased">
+      <body className="min-h-full flex flex-col bg-[#fff5e1] text-[#2d090d] antialiased">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

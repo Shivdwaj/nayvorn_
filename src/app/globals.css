@@ -1,21 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --bg-void: #000000;
-  --bg-surface: #0b0405;
+  --bg-cream: #fff5e1;
+  --bg-cream-soft: #f6e9cf;
   --bg-crimson: #8b0d1a;
-  --bg-crimson-deep: #3d050b;
-  --accent-cream: #fff5e1;
-  --text-primary: #fff5e1;
-  --text-secondary: #a89f96;
-  --text-muted: #766d66;
-  --hairline: rgba(255, 245, 225, 0.11);
-  --hairline-crimson: rgba(139, 13, 26, 0.55);
+  --bg-crimson-deep: #6b0913;
+  --accent-black: #000000;
+  --text-on-cream: #2d090d;
+  --text-muted-cream: #5c2a30;
+  --text-on-crimson: #fff5e1;
+  --text-muted-crimson: #ead6be;
 }
 
 @theme inline {
-  --color-background: var(--bg-void);
-  --color-foreground: var(--text-primary);
+  --color-background: var(--bg-cream);
+  --color-foreground: var(--accent-black);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-sora), var(--font-inter), ui-sans-serif, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
@@ -23,13 +22,13 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--bg-void);
-  color: var(--text-primary);
+  background-color: var(--bg-cream);
+  color: var(--text-on-cream);
 }
 
 body {
-  background-color: var(--bg-void);
-  color: var(--text-primary);
+  background-color: var(--bg-cream);
+  color: var(--text-on-cream);
   font-family: var(--font-sans);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -37,55 +36,39 @@ body {
 }
 
 ::selection {
-  background-color: rgba(139, 13, 26, 0.7);
+  background-color: #8b0d1a;
   color: #fff5e1;
 }
 
-/* Precision architectural hairline grid */
+/* Precision architectural hairline grid on Cream */
 .bg-trace-grid {
   background-image:
-    linear-gradient(to right, rgba(139, 13, 26, 0.14) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(139, 13, 26, 0.14) 1px, transparent 1px);
+    linear-gradient(to right, rgba(139, 13, 26, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 13, 26, 0.08) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+/* Precision architectural hairline grid on Crimson */
+.bg-trace-grid-crimson {
+  background-image:
+    linear-gradient(to right, rgba(255, 245, 225, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 245, 225, 0.09) 1px, transparent 1px);
   background-size: 80px 80px;
 }
 
 .bg-micro-dots {
-  background-image: radial-gradient(rgba(255, 245, 225, 0.14) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(139, 13, 26, 0.16) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
-/* Sharp architectural surface */
-.dt-panel {
-  background: linear-gradient(
-    180deg,
-    rgba(22, 6, 8, 0.92) 0%,
-    rgba(0, 0, 0, 0.96) 100%
-  );
-  border: 1px solid rgba(255, 245, 225, 0.12);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-.dt-panel-interactive {
-  transition:
-    border-color 0.25s ease,
-    background-color 0.25s ease,
-    box-shadow 0.25s ease;
-}
-
-.dt-panel-interactive:hover {
-  border-color: rgba(139, 13, 26, 0.85);
-  box-shadow: 0 0 40px -16px rgba(139, 13, 26, 0.65);
-}
-
-/* Crimson + Cream top glowing hairline accent */
+/* Crimson + Cream + Black top glowing hairline accent */
 .trace-glow-line {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(139, 13, 26, 0.95) 22%,
-    rgba(255, 245, 225, 0.85) 50%,
-    rgba(139, 13, 26, 0.95) 78%,
+    #8b0d1a 25%,
+    #000000 50%,
+    #8b0d1a 75%,
     transparent 100%
   );
 }
@@ -97,13 +80,13 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #000000;
+  background: #fff5e1;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #3d050b;
+  background: #8b0d1a;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #8b0d1a;
+  background: #000000;
 }
